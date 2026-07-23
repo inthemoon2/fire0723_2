@@ -1,0 +1,109 @@
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#172233;font-family:Arial,"Noto Sans KR",sans-serif}header{background:#17263a;color:#fff;padding:24px max(22px,calc((100% - 1400px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center}header h1{margin:5px 0}header p{margin:0;opacity:.8}header div:last-child{text-align:right}.badge{display:block;padding:9px 16px;border-radius:999px}.live{background:#34ad72}.delay{background:#e0b33c;color:#332600}.no{background:#d54a4a}header span{display:block;margin-top:7px;font-size:13px}main{max-width:1400px;margin:auto;padding:20px}.panel,.summary article{background:#fff;border:1px solid #dbe2e9;border-radius:15px;padding:18px;margin-bottom:18px;box-shadow:0 6px 20px #2233440d}.setup{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}label{font-weight:bold;font-size:13px}input,select,button{font:inherit}input,select{width:100%;margin-top:6px;padding:10px;border:1px solid #b9c4d0;border-radius:8px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{padding:10px 14px;border-radius:8px;border:1px solid #bdc7d1;background:#fff;font-weight:bold;cursor:pointer}.primary{background:#ff7848;color:#fff;border-color:#ff7848}#msg{background:#f3f6f9;padding:11px;border-radius:8px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.summary article span,.summary article small{display:block;color:#667586}.summary article strong{display:block;font-size:24px;margin:7px 0}.layout{display:grid;grid-template-columns:300px 1fr;gap:18px}.realgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.realcard,.virtualcard{background:#f2f5f8;border-radius:9px;border-top:5px solid #2ba86c;text-align:center;padding:10px}.realcard strong{display:block;font-size:23px}.realcard span,.realcard small,.virtualcard span,.virtualcard strong{display:block}dl div{display:flex;justify-content:space-between;border-bottom:1px solid #e2e7ec;padding:9px 0}dd{margin:0;font-weight:bold;text-align:right}.maphead,.titleRow{display:flex;justify-content:space-between;gap:15px}.map{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #ccd5dd;border-radius:10px}.map img{width:100%;height:100%;object-fit:fill}.map svg,.map>div{position:absolute;inset:0;width:100%;height:100%}.sensor{position:absolute;transform:translate(-50%,-50%);width:29px;height:29px;border-radius:50%;border:2px solid white;color:#fff;font-size:10px;padding:0}.current{outline:5px solid #176fd0}.exitmark{position:absolute;transform:translate(-50%,-50%);background:#155e45;color:#fff;border:2px solid #fff;border-radius:6px;padding:4px 6px;font-weight:bold}.recommended{outline:5px solid #ffe36d}.routeLine{fill:none;stroke:#176fd0;stroke-width:.85;stroke-linecap:round;stroke-linejoin:round}.virtualgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.routes article{background:#f2f5f8;border-radius:10px;padding:14px}.routes strong{display:block;font-size:24px;color:#df5537}.routes p{font-size:12px;line-height:1.5}footer{text-align:center;padding:20px;color:#687789}@media(max-width:950px){.setup,.summary,.routes{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.virtualgrid{grid-template-columns:repeat(5,1fr)}}@media(max-width:600px){header{flex-direction:column;align-items:flex-start}.setup,.summary,.routes{grid-template-columns:1fr}.virtualgrid{grid-template-columns:repeat(3,1fr)}}
+.aiDiag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.aiDiag article{background:#f2f5f8;border-radius:10px;padding:14px}
+.aiDiag span,.aiDiag strong{display:block}
+.aiDiag span{font-size:12px;color:#687789;margin-bottom:6px}
+.aiDiag strong{font-size:16px}
+.explainBox{margin-top:14px;padding:13px 15px;border-left:5px solid #ffb34d;background:#fff7e8;line-height:1.6}
+.explainBox p{margin:5px 0 0}
+@media(max-width:950px){.aiDiag{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.aiDiag{grid-template-columns:1fr}}
+
+.summary{grid-template-columns:repeat(5,1fr)}
+.locationButton{border-color:#287fe8;color:#1762bf;background:#edf6ff}
+.fireButton{border-color:#e24a32;color:#b92717;background:#fff1ed}
+.selectionGuide{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:11px 14px;border-radius:9px;background:#f2f5f8;border:1px solid #dbe3eb}
+.selectionGuide strong{padding:4px 10px;border-radius:999px;background:#687789;color:#fff}
+.selectionGuide.selectingLocation{background:#eaf4ff;border-color:#2a82e9}
+.selectionGuide.selectingLocation strong{background:#176fd0}
+.selectionGuide.selectingFire{background:#fff0ea;border-color:#e34b34}
+.selectionGuide.selectingFire strong{background:#c92e1c}
+.mapSelectionActive .sensor{cursor:crosshair;animation:selectPulse 1.2s infinite}
+@keyframes selectPulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,.45),0 0 12px 4px #4da0ff}}
+#specialMarkerLayer{pointer-events:none;z-index:8}
+.specialMarker{position:absolute;transform:translate(-50%,-100%);z-index:12;text-align:center;filter:drop-shadow(0 4px 5px rgba(0,0,0,.6))}
+.markerLabel{white-space:nowrap;color:#fff;font-weight:900;border-radius:8px;padding:5px 9px;font-size:13px;margin-top:-3px}
+.fireLocationMarker .markerLabel{background:#c72c1c;border:2px solid #ffb19f}
+.fireIcon{font-size:74px;line-height:.85;animation:firePulse .75s infinite alternate;transform-origin:center bottom}
+@keyframes firePulse{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.08) rotate(2deg)}}
+.myLocationMarker{transform:translate(-50%,-95%)}
+.pinIcon{width:48px;height:48px;margin:auto;border-radius:50% 50% 50% 0;background:#1678eb;border:5px solid white;color:white;font-size:0;transform:rotate(-45deg);box-shadow:0 0 0 5px rgba(29,126,241,.35)}
+.pinIcon:after{content:"";position:absolute;width:14px;height:14px;background:white;border-radius:50%;left:12px;top:12px}
+.pinStem{height:17px;width:5px;background:#1678eb;margin:-6px auto 0}
+.myLocationMarker .markerLabel{background:#1267ca;border:2px solid #a8d4ff}
+@media(max-width:1100px){.summary{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.summary{grid-template-columns:1fr}.fireIcon{font-size:52px}.pinIcon{width:40px;height:40px}}
+
+
+/* 지도 클릭 오류 수정
+   경로·출구·특수표시 레이어는 클릭을 통과시키고
+   센서 레이어만 클릭을 받습니다. */
+#pathLayer{
+  z-index:3;
+  pointer-events:none !important;
+}
+#exitLayer{
+  z-index:4;
+  pointer-events:none !important;
+}
+#sensorLayer{
+  z-index:7;
+  pointer-events:none;
+}
+#sensorLayer .sensor{
+  pointer-events:auto !important;
+  z-index:8;
+  position:absolute;
+}
+#specialMarkerLayer{
+  z-index:10;
+  pointer-events:none !important;
+}
+.map img{
+  position:relative;
+  z-index:1;
+  pointer-events:none;
+}
+.mapSelectionActive #sensorLayer .sensor{
+  pointer-events:auto !important;
+  cursor:crosshair;
+}
+
+/* 센서의 실제 클릭 영역을 조금 크게 만들어 선택하기 쉽게 함 */
+.sensor::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:50%;
+}
+
+.tabBar{display:flex;gap:10px;flex-wrap:wrap}
+.tabBtn{padding:12px 18px;border-radius:999px;border:1px solid #c8d2dd;background:#f3f6f9;font-weight:800}
+.tabBtn.active{background:#17263a;color:#fff;border-color:#17263a}
+.tabHelp{margin:12px 0 0;color:#5d6b7d;line-height:1.6}
+.tabPane{display:none}
+.tabPane.active{display:block}
+.helpText{color:#5d6b7d;line-height:1.6}
+.noteBox{margin-top:16px;padding:14px 16px;border-radius:12px;background:#f7f9fb;border-left:5px solid #4b7cf1;line-height:1.6}
+.noteBox ul{margin:8px 0 0 18px;padding:0}
+.actualSummary{grid-template-columns:repeat(4,1fr)}
+.actualLayout{grid-template-columns:320px 1fr}
+.actualSectionTitle{margin-top:22px}
+.flameCard{padding:16px;border-radius:12px;text-align:center;border:2px solid #d7dee6;background:#fff7f4}
+.flameCard strong,.flameCard small{display:block}
+.flameCard strong{font-size:24px;margin-bottom:6px}
+.flameCard.off{border-color:#cbd5de;background:#f4f7fa}
+.flameCard.on{border-color:#d13e2a;background:#fff1ed;color:#a02416}
+.implementationLegend{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.implementationLegend article{background:#f2f5f8;border-radius:10px;padding:12px;text-align:center}
+.implementationLegend strong,.implementationLegend span{display:block}
+.implementationLegend strong{font-size:18px;margin-bottom:4px}
+.hiddenControl{display:none !important}
+@media(max-width:1100px){
+ .actualSummary{grid-template-columns:repeat(2,1fr)}
+ .actualLayout{grid-template-columns:1fr}
+ .implementationLegend{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+ .implementationLegend{grid-template-columns:repeat(2,1fr)}
+}
